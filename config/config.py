@@ -1,5 +1,5 @@
-# 全局配置：环境地址、用例文件、数据库连接。改环境只改这里。
-# ⚠️ 下面所有地址、端口、账号、密码都是示例值，请替换成你自己的环境。
+# 全局配置：环境地址、用例文件、数据库连接。
+# ⚠️ 这里是「示例值」，真实环境请写在同目录的 local_config.py 里（该文件不进仓库，见 .gitignore）。
 
 # 环境基准地址（示例：本机 8888 端口）
 BASE_URL = 'http://127.0.0.1:8888/api/private/v1'
@@ -20,3 +20,14 @@ DB_CHARSET = 'utf8'
 SQL1 = "delete from sp_attribute where attr_name = '大小多少';"
 SQL2 = "delete from sp_category where cat_name = '美的冰箱';"
 SQL3 = "delete from sp_goods where goods_name = '空调1';"
+
+
+# ------------------------------------------------------------------
+# 本地私有配置覆盖：存在 config/local_config.py 时，用它里面的同名变量
+# 覆盖上面的示例值。这个文件已被 .gitignore 屏蔽，不会上传。
+# 没有这个文件时保持示例值，框架照样能启动。
+# ------------------------------------------------------------------
+try:
+    from .local_config import *  # noqa: F401,F403
+except ImportError:
+    pass

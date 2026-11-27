@@ -26,7 +26,8 @@
 自动化测试框架/                      # 仓库根目录就是框架根目录
 ├── config/
 │   ├── __init__.py
-│   └── config.py                    # 环境地址、用例文件路径、数据库连接（均为示例值）
+│   ├── config.py                    # 示例配置：环境地址、用例文件路径、数据库连接
+│   └── local_config.py              # 真实配置（本地私有，已被 .gitignore 屏蔽，不进仓库）
 ├── data/
 │   └── test_data_all.xlsx           # 用例数据源（示例文件只保留表头）
 ├── file/
@@ -72,21 +73,41 @@ pip install -r requirements.txt
 
 ### 2. 配置环境
 
-打开 `config/config.py`，把这几项改成你自己的：
+配置分两层，**真实信息只留本地**：
+
+| 文件 | 内容 | 是否进仓库 |
+|---|---|---|
+| `config/config.py` | 示例值（默认配置），保证 clone 下来能直接启动 | ✅ 上传 |
+| `config/local_config.py` | 你的真实地址、端口、账号、密码 | ❌ 被 `.gitignore` 屏蔽 |
+
+**做法**：复制一份 → 填真实值
+
+```bash
+# Linux / macOS
+cp config/config.py config/local_config.py
+# Windows PowerShell
+copy config\config.py config\local_config.py
+```
+
+然后在 `local_config.py` 里改成自己的环境。同名变量会覆盖 `config.py` 的示例值：
 
 ```python
-BASE_URL = 'http://127.0.0.1:8888/api/private/v1'        # 被测服务地址
+BASE_URL = 'http://192.168.10.131:8888/api/private/v1'   # 被测服务地址
 EXCEL_FILE_PATH = './data/test_data_all.xlsx'            # 用例文件
 SHEET_NAME = 'Sheet1'                                    # 工作表名
 
-DB_HOST / DB_PORT / DB_USER / DB_PASSWORD / DB_DATABASE   # 数据库连接
+DB_HOST = '192.168.10.131'                               # 数据库地址
+DB_PORT = 3306
+DB_USER = 'root'
+DB_PASSWORD = '123456'
+DB_DATABASE = 'mydb'
 
 SQL1 / SQL2 / SQL3        # 全部用例跑完后要执行的清理语句
 ```
 
-> ⚠️ **仓库里的配置全是示例值**：`BASE_URL` 和 `DB_HOST` 都是 `127.0.0.1`，端口 `8888` / `3306`，
-> 数据库账号 `root` / 密码 `123456`、库名 `mydb`，`SQL1~SQL3` 也是示例业务表的清理语句。
-> 这些**不等于**你的真实环境，clone 下来必须先改成自己的地址、端口、账号、库名和表名，否则第一条用例就会连不上。
+> ⚠️ 仓库里的 `config.py` 是**示例值**（`127.0.0.1`、`mydb`、`123456` 这些）。
+> 没有 `local_config.py` 时框架就按示例值跑，连不上你的环境是正常的。
+> 只要建好 `local_config.py`，真实配置就只存在于你本地，`git status` 里看不到它，也永远不会被推上 GitHub。
 
 ### 3. 填用例
 
@@ -246,6 +267,8 @@ Excel 一行 case
    如果以后要让别人提交用例，建议改成「只允许 `ast.literal_eval` + 单独处理 files」的白名单方案。
 7. **数据库相关字段留空即可**：不填 `sql_check` / `sql_expected` / `sqlExdata`，框架会自动跳过数据库相关步骤，不需要 MySQL 也能跑纯 HTTP 用例。
    但 `conftest.py` 的后置清理是无条件连数据库的，没有数据库环境时记得把 `SQL1~SQL3` 对应的清理逻辑注释掉。
+8. **换环境只改 `config/local_config.py`**，别去动 `config/config.py`——后者是给别人的示例，改了就会被提交上去。
+   `local_config.py` 不在版本控制里，`git pull` 不会覆盖它，也不用担心真实地址泄露。
 
 ---
 

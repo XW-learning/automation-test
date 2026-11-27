@@ -25,6 +25,9 @@
 !file/*.png
 
 # ---------- 4. 再强制屏蔽（后写覆盖先写）----------
+# 本地私有配置：真实地址/账号/密码写在这里，绝不进仓库
+config/local_config.py
+
 __pycache__/
 *.py[cod]
 .pytest_cache/
