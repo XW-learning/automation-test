@@ -1,7 +1,8 @@
 # ============================================================
-#  接口自动化框架 / automation-test
+#  自动化测试框架仓库 / automation-test
+#  仓库结构：根目录只放 api_test_framework/（框架本体）
 #  白名单模式：默认全部忽略，只放行框架源码、配置和示例数据。
-#  本地其它学习目录（*5_*）留在你的电脑上，不会进仓库。
+#  本地其它学习目录（*5_*）留在电脑上，不会进仓库。
 # ============================================================
 
 # ---------- 1. 先忽略所有文件 ----------
@@ -14,19 +15,11 @@
 # ---------- 3. 放行框架真正需要的文件 ----------
 !.gitignore
 !README.md
-!requirements.txt
-!pytest.ini
-!conftest.py
-!run.py
-!config/**
-!utils/**
-!testcases/**
-!data/*.xlsx
-!file/*.png
+!api_test_framework/**
 
 # ---------- 4. 再强制屏蔽（后写覆盖先写）----------
 # 本地私有配置：真实地址/账号/密码写在这里，绝不进仓库
-config/local_config.py
+api_test_framework/config/local_config.py
 
 __pycache__/
 *.py[cod]
@@ -38,10 +31,10 @@ venv/
 .venv/
 
 # 运行产物：报告和日志不进仓库，只留目录占位
-log/*
-report/*
-!log/.gitkeep
-!report/.gitkeep
+api_test_framework/log/*
+api_test_framework/report/*
+!api_test_framework/log/.gitkeep
+!api_test_framework/report/.gitkeep
 
 # Excel 打开文件时生成的临时锁文件
 ~$*
