@@ -98,9 +98,12 @@ python run.py
 # 方式二：只跑用例，不生成 html
 pytest -vs
 
-# 方式三：按模块/场景筛选
-pytest -vs -k "登录"
+# 方式三：失败即停，方便调单条
+pytest -vs -x
 ```
+
+> 想按模块/场景只跑一部分，**不能**直接用 `-k` 按中文筛选——用例是数据驱动的，参数化 id 默认是 `case0`、`case1`……
+> 正确的做法是在 Excel 里把不想跑的用例 `is_true` 改成 `FALSE`，或者给 `@pytest.mark.parametrize` 补一个 `ids=` 参数。
 
 `run.py` 执行完两个动作：先用 pytest 跑用例、把结果落到 `report/json_report`，再调 `allure generate` 生成 `report/html_report`。
 用浏览器打开 `report/html_report/index.html` 就能看到报告。
