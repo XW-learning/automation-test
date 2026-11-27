@@ -26,7 +26,7 @@
 自动化测试框架/                      # 仓库根目录就是框架根目录
 ├── config/
 │   ├── __init__.py
-│   └── config.py                    # 环境地址、用例文件路径、数据库连接
+│   └── config.py                    # 环境地址、用例文件路径、数据库连接（均为示例值）
 ├── data/
 │   └── test_data_all.xlsx           # 用例数据源（示例文件只保留表头）
 ├── file/
@@ -75,7 +75,7 @@ pip install -r requirements.txt
 打开 `config/config.py`，把这几项改成你自己的：
 
 ```python
-BASE_URL = 'http://192.168.10.131:8888/api/private/v1'   # 被测服务地址
+BASE_URL = 'http://127.0.0.1:8888/api/private/v1'        # 被测服务地址
 EXCEL_FILE_PATH = './data/test_data_all.xlsx'            # 用例文件
 SHEET_NAME = 'Sheet1'                                    # 工作表名
 
@@ -83,6 +83,10 @@ DB_HOST / DB_PORT / DB_USER / DB_PASSWORD / DB_DATABASE   # 数据库连接
 
 SQL1 / SQL2 / SQL3        # 全部用例跑完后要执行的清理语句
 ```
+
+> ⚠️ **仓库里的配置全是示例值**：`BASE_URL` 和 `DB_HOST` 都是 `127.0.0.1`，端口 `8888` / `3306`，
+> 数据库账号 `root` / 密码 `123456`、库名 `mydb`，`SQL1~SQL3` 也是示例业务表的清理语句。
+> 这些**不等于**你的真实环境，clone 下来必须先改成自己的地址、端口、账号、库名和表名，否则第一条用例就会连不上。
 
 ### 3. 填用例
 

@@ -1,7 +1,3 @@
-# -*- coding: utf-8 -*-
-# @Time    : 2026/10/31 11:31
-# @Author  : XW
-# @File    : analyse_case.py
 import logging
 
 import allure

@@ -1,7 +1,3 @@
-# -*- coding: utf-8 -*-
-# @Time    : 2026/10/31 16:28
-# @Author  : XW
-# @File    : extractor.py
 import logging
 
 import allure

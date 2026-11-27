@@ -1,7 +1,3 @@
-# -*- coding: utf-8 -*-
-# @Time    : 2026/10/31 10:56
-# @Author  : XW
-# @File    : allure_utils.py
 import allure
 
 

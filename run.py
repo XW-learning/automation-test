@@ -1,7 +1,3 @@
-# -*- coding: utf-8 -*-
-# @Time    : 2026/10/22 17:55
-# @Author  : XW
-# @File    : run.py
 # 一键入口：跑用例 -> 生成 allure 原始数据 -> 渲染 html 报告
 import os
 import sys

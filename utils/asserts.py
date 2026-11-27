@@ -1,7 +1,3 @@
-# -*- coding: utf-8 -*-
-# @Time    : 2026/10/31 13:09
-# @Author  : XW
-# @File    : asserts.py
 import logging
 
 import allure

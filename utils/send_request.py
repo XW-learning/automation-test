@@ -1,7 +1,3 @@
-# -*- coding: utf-8 -*-
-# @Time    : 2026/10/31 12:18
-# @Author  : XW
-# @File    : send_request.py
 import logging
 
 import allure

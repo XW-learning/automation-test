@@ -1,7 +1,3 @@
-# -*- coding: utf-8 -*-
-# @Time    : 2026/11/7 14:59
-# @Author  : XW
-# @File    : conftest.py
 # 胶水文件：pytest 自动加载，用来做全局夹具（前置/后置）和路径兜底
 import os
 import sys

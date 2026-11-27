@@ -1,7 +1,3 @@
-# -*- coding: utf-8 -*-
-# @Time    : 2026/10/26 11:10
-# @Author  : XW
-# @File    : test_runner.py
 import logging
 
 import jsonpath

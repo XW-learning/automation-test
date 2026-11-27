@@ -1,7 +1,3 @@
-# -*- coding: utf-8 -*-
-# @Time    : 2026/10/26 14:52
-# @Author  : XW
-# @File    : excel_utils.py
 import openpyxl
 
 
