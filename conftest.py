@@ -28,12 +28,17 @@ def destory_data():
         charset=DB_CHARSET
     )
     # 执行语句
-    cur = conn.cursor()
-    for sql in sqls:
-        cur.execute(sql)
-
-    # 关闭资源
-    cur.close()
-    conn.close()
+    try:
+        cur = conn.cursor()
+        for sql in sqls:
+            rows = cur.execute(sql)
+            print(f'执行清理: {sql} -- 影响 {rows} 行')
+        # 关键：pymysql 默认 autocommit=False，不 commit 的话
+        # 连接关闭时未提交的事务会被 MySQL 回滚，DELETE 等于没执行
+        conn.commit()
+        cur.close()
+    finally:
+        # 无论成功失败都要把连接还回去
+        conn.close()
 
     print('资源消耗')
